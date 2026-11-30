@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Biografi: Ir. Soekarno</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* RESET & VARIABEL */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --merah: #b22222;
+      --merah-gelap: #8b1a1a;
+      --emas: #d4af37;
+      --krem: #fcf9f2;
+      --abu-tua: #2c2c2c;
+      --abu-muda: #f3f3f3;
+      --putih: #ffffff;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--krem);
+      color: var(--abu-tua);
+      line-height: 1.8;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 800; color: var(--merah-gelap); }
+
+    /* NAVBAR BLOG */
+    .navbar {
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--merah);
+      text-decoration: none;
+    }
+    .navbar-links a {
+      text-decoration: none;
+      color: var(--abu-tua);
+      margin-left: 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .navbar-links a:hover { color: var(--merah); }
+
+    /* HEADER ARTIKEL (HERO) */
+    .blog-header {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .blog-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .blog-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .blog-meta span { display: flex; align-items: center; gap: 0.5rem; }
+    .blog-meta i { color: var(--emas); }
+
+    /* GAMBAR UTAMA */
+    .hero-image-container {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+    .hero-image-container img {
+      width: 100%;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);
+      border: 5px solid white;
+    }
+
+    /* KONTEN ARTIKEL */
+    .article-content {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+    }
+    .article-content p { margin-bottom: 1.5rem; font-size: 1.05rem; color: #3a3a3a; }
+    .article-content h2 { margin: 2.5rem 0 1rem; font-size: 1.8rem; border-bottom: 2px solid var(--emas); padding-bottom: 0.5rem; display: inline-block; }
+    .article-content h3 { margin: 2rem 0 1rem; font-size: 1.4rem; color: var(--abu-tua); }
+    
+    /* BLOCKQUOTE */
+    blockquote {
+      background: #fff8e7;
+      border-left: 5px solid var(--merah);
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--merah-gelap);
+      border-radius: 0 1rem 1rem 0;
+    }
+    blockquote footer { margin-top: 1rem; font-weight: 700; font-size: 0.9rem; color: var(--abu-tua); font-style: normal;}
+
+    /* BOX REFERENSI & KELOMPOK */
+    .reference-box {
+      background: var(--abu-muda);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      border-left: 5px solid var(--emas);
+    }
+    .reference-box h4 { margin-bottom: 0.5rem; color: var(--abu-tua); }
+    
+    .team-box {
+      max-width: 750px;
+      margin: 0 auto 4rem;
+      background: var(--merah-gelap);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 2rem;
+      text-align: center;
+    }
+    .team-box h3 { color: var(--emas); margin-bottom: 1rem; font-size: 1.8rem; }
+    .team-box ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+    .team-box li { background: rgba(255,255,255,0.1); padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 500; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; color: #7a6a55; font-size: 0.9rem; border-top: 1px solid #ddd3c0; }
+
+    /* RESPONSIF */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 1rem; padding: 1rem; }
+      .navbar-links a { margin: 0 0.5rem; }
+      .article-content { padding: 1.5rem; border-radius: 1rem; margin: 0 1rem 3rem; }
+      .blog-header h1 { font-size: 2.2rem; }
+      .team-box ul { flex-direction: column; gap: 0.8rem; }
+      .blog-meta { flex-direction: column; gap: 0.5rem; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR BLOG -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">Sejarah Nusantara</a>
+    <div class="navbar-links">
+      <a href="#masa-kecil">Masa Kecil</a>
+      <a href="#remaja">Remaja</a>
+      <a href="#kuliah">Kuliah</a>
+      <a href="#politik">Karier Politik</a>
+      <a href="#kelompok">Tim Kami</a>
+    </div>
+  </nav>
+
+  <!-- HEADER ARTIKEL -->
+  <header class="blog-header">
+    <h1>Ir. Soekarno: Dari Blitar Hingga Panggung Dunia</h1>
+    <div class="blog-meta">
+      <span><i class="fas fa-user"></i> Oleh: Kelompok 1</span>
+      <span><i class="fas fa-calendar-alt"></i> 20 November 2026</span>
+      <span><i class="fas fa-clock"></i> 10 Menit Baca</span>
+    </div>
+  </header>
+
+  <!-- GAMBAR UTAMA -->
+  <div class="hero-image-container">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Presiden_Sukarno.jpg/500px-Presiden_Sukarno.jpg?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Presiden Soekarno">
+  </div>
+
+  <!-- KONTEN ARTIKEL -->
+  <article class="article-content">
+    <p>Artikel ini disusun untuk memenuhi <strong>Tugas Akhir Semester</strong>. Membahas secara mendalam perjalanan hidup salah satu tokoh pergerakan nasional paling berpengaruh di Indonesia, yaitu Ir. Soekarno, dari masa kanak-kanak hingga karier politiknya.</p>
+
+    <!-- Bagian 1: Masa Kanak-kanak -->
+    <h2 id="masa-kecil">1. Masa Kanak-Kanak</h2>
+    <p>Soekarno lahir di Surabaya pada 6 Juni 1901, dari pasangan Raden Soekemi Sosrodihardjo dan Ida Ayu Nyoman Rai. Saat lahir, ia diberi nama Koesno Sosrodihardjo. Karena sering sakit-sakitan, namanya kemudian diganti menjadi Soekarno. Masa kecilnya banyak dihabiskan di Blitar, di rumah kakeknya, Raden Hardjodikromo.</p>
+
+    <!-- Bagian 2: Masa Remaja -->
+    <h2 id="remaja">2. Masa Remaja</h2>
+    <p>Di usia remaja, Soekarno bersekolah di <em>Europeesche Lagere School</em> (ELS) di Surabaya. Di sinilah ia mulai berkenalan dengan tokoh-tokoh pergerakan seperti Tjokroaminoto. Ia tinggal di rumah Tjokroaminoto dan mulai terpapar ide-ide nasionalisme serta politik praktis. Ia juga aktif dalam berbagai organisasi kepemudaan pada masa ini.</p>
+
+    <!-- Bagian 3: Dewasa & Kuliah -->
+    <h2 id="kuliah">3. Masa Dewasa & Kuliah</h2>
+    <p>Setelah lulus dari HBS (Hogere Burgerschool) di Surabaya pada tahun 1921, Soekarno melanjutkan pendidikannya ke <em>Technische Hoogeschool te Bandoeng</em> (sekarang ITB). Ia mengambil jurusan teknik sipil dan lulus pada tahun 1926 dengan gelar insinyur. Selama kuliah, ia mulai menulis dan aktif berdiskusi mengenai masa depan Indonesia.</p>
+
+    <!-- Bagian 4: Karier Politik -->
+    <h2 id="politik">4. Karier Politik</h2>
+    <p>Karier politik Soekarno dimulai dengan mendirikan <strong>Partai Nasional Indonesia (PNI)</strong> pada tahun 1927. Pidatonya yang berapi-api membuatnya sering dipenjara oleh pemerintah kolonial Belanda. Puncak karier politiknya adalah ketika ia bersama Mohammad Hatta memproklamasikan Kemerdekaan Indonesia pada 17 Agustus 1945, dan kemudian ia diangkat menjadi Presiden pertama Republik Indonesia.</p>
+    
+    <blockquote>
+      "Beri aku 1.000 orang tua, niscaya akan kucabut Semeru dari akarnya. Beri aku 10 pemuda, niscaya akan kuguncangkan dunia."
+      <footer>— Ir. Soekarno</footer>
+    </blockquote>
+
+    <!-- BOX REFERENSI HALAMAN BUKU -->
+    <div class="reference-box">
+      <h4><i class="fas fa-book"></i> Referensi Materi:</h4>
+      <p>Materi di atas disarikan dari buku <em>Sejarah Pergerakan Nasional</em> (Halaman 117 - dst.), serta arsip nasional. </p>
+    </div>
+  </article>
+
+  <!-- BOX KELOMPOK (Sesuai instruksi 5-6 org) -->
+  <section class="team-box" id="kelompok">
+    <h3>Disusun Oleh Kelompok 1</h3>
+    <p style="margin-bottom: 1.5rem; color: #f0d9a8;">Tugas Akhir Semester - Sejarah Pergerakan Nasional</p>
+    <ul>
+      <li><i class="fas fa-user-circle"></i> Giovanni </li>
+      <li><i class="fas fa-user-circle"></i> Jennifer </li>
+      <li><i class="fas fa-user-circle"></i> Jovan </li>
+      <li><i class="fas fa-user-circle"></i> Kirana </li>
+      <li><i class="fas fa-user-circle"></i> Patrick </li>
+      <li><i class="fas fa-user-circle"></i> Shane </li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Blog Biografi Tokoh Nasional. Dibuat untuk keperluan akademik.</p>
+  </footer>
+
+</body>
+</html>
